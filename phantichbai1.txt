@@ -1,0 +1,55 @@
+from match import * sẽ import vào toàn bộ hàm, hằng số của module math vào namespace hiện tại
+
+Nhược điểm:
+- Gây xung đột tên
+- Ô nhiễm Namespace
+- Khó debug
+
+
+Cách import an toàn hơn
+import math
+
+distance = math.sqrt(x)
+
+Ưu điểm:
+
+Rõ nguồn gốc hàm
+Không xung đột tên
+Dễ bảo trì
+
+Python Package cần có file:
+__init__.py
+
+Ví dụ:
+core/
+│
+├── __init__.py
+├── geo_calculator.py
+└── time_estimator.py
+
+Vai trò của __init__.py
+Đánh dấu thư mục là Package.
+Cho phép import module bên trong.
+Có thể chứa mã khởi tạo package.
+Giúp Python quản lý namespace.
+
+
+Cấu trúc thư mục tối ưu
+
+RikkeiLogistics/
+│
+├── main.py
+│
+├── logs/
+│
+├── core/
+│   ├── __init__.py
+│   ├── geo_calculator.py
+│   └── time_estimator.py
+│
+└── utils/
+    ├── __init__.py
+    └── file_helper.py
+
+
+
